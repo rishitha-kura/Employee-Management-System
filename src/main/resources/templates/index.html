@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee Management System</title>
+</head>
+<body>
+
+<h1>Employee Management System</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="employee : ${employees}">
+    <td th:text="${employee.id}"></td>
+    <td th:text="${employee.name}"></td>
+    <td th:text="${employee.email}"></td>
+    <td>
+        <a th:href="@{/editEmployee/{id}(id=${employee.id})}">
+            Edit
+        </a>
+        |
+        <a th:href="@{/deleteEmployee/{id}(id=${employee.id})}">
+            Delete
+        </a>
+    </td>
+    </tr>
+</table>
+
+<h2>Add Employee</h2>
+
+<form action="/saveEmployee" method="post">
+
+    Name:
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    Email:
+    <input type="email" name="email" required>
+
+    <br><br>
+
+    <button type="submit">Save Employee</button>
+
+</form>
+
+</body>
+</html>
